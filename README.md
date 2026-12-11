@@ -34,9 +34,8 @@ title('First-order response')
 
 The equation is
 
-\[
-y(t)=1-e^{-t/\tau}.
-\]
+<img width="282" height="58" alt="image" src="https://github.com/user-attachments/assets/cc6b9a56-f8ce-4c32-97f8-40a4e59a7f3f" />
+
 
 At \(t=\tau\), the response reaches about **63.2%** of its final value. Try `tau = 0.5` and then `tau = 2` to see how it changes.
 
@@ -66,15 +65,12 @@ That dot is one of the most useful details to learn early.
 
 For a resistor feeding a capacitor:
 
-\[
-RC\frac{dV_{\text{out}}}{dt}+V_{\text{out}}=V_{\text{in}}.
-\]
+<img width="255" height="79" alt="image" src="https://github.com/user-attachments/assets/9db2e809-0fe6-4bd6-95cd-28acb9c7ce6d" />
 
 For an initially discharged capacitor and a constant input \(V_0\):
 
-\[
-V_{\text{out}}(t)=V_0\left(1-e^{-t/(RC)}\right).
-\]
+<img width="277" height="66" alt="image" src="https://github.com/user-attachments/assets/c9d0e419-2e51-4da0-82e6-fed5a0afbcb5" />
+
 
 ```matlab
 R = 1000;          % ohms
@@ -99,10 +95,8 @@ title('RC circuit: 5 V step input')
 
 MATLAB’s `ode45` solves ordinary differential equations. Rearrange the circuit equation:
 
-\[
-\frac{dV_{\text{out}}}{dt}
-=\frac{V_0-V_{\text{out}}}{RC}.
-\]
+<img width="248" height="75" alt="image" src="https://github.com/user-attachments/assets/5672e7db-1797-4b49-a7b7-30b2eb40517a" />
+
 
 ```matlab
 % Uses R, C, V0, and tau from the previous example.
@@ -126,10 +120,7 @@ Here, `@(t,v)` defines an **anonymous function**. The final `0` in `ode45(...)` 
 
 These examples use base MATLAB. Later, if your work license includes **Control System Toolbox**, you can represent the circuit directly by its transfer function:
 
-\[
-G(s)=\frac{V_{\text{out}}(s)}{V_{\text{in}}(s)}
-=\frac{1}{RCs+1}
-\]
+<img width="289" height="89" alt="image" src="https://github.com/user-attachments/assets/13b378fe-2cff-4d32-a440-7e8611352f55" />
 
 with zero initial conditions:
 
@@ -283,26 +274,12 @@ The eigenvalues are **1 and 3**; MATLAB may return them in either order. Each co
 
 For an unforced mass–spring–damper system:
 
-\[
-m\ddot{x}+c\dot{x}+kx=0.
-\]
+<img width="234" height="76" alt="image" src="https://github.com/user-attachments/assets/18464c35-0ecb-42bf-ba52-944897e6b6ab" />
 
 Define the state:
 
-\[
-\mathbf z=
-\begin{bmatrix}
-x\\
-\dot{x}
-\end{bmatrix},
-\qquad
-\dot{\mathbf z}=
-\underbrace{\begin{bmatrix}
-0&1\\
--k/m&-c/m
-\end{bmatrix}}_A
-\mathbf z.
-\]
+<img width="374" height="97" alt="image" src="https://github.com/user-attachments/assets/fad55789-6358-426b-b5d4-52e44db63ed0" />
+
 
 ```matlab
 m = 1;            % kg
