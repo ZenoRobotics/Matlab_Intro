@@ -165,18 +165,13 @@ For complex values, `v'` is the **conjugate transpose**, while `v.'` transposes 
 
 Consider:
 
-\[
-\begin{aligned}
-3x+2y&=12,\\
-x-y&=1.
-\end{aligned}
-\]
+3x + 2y = 12 \
+x - 1 = 1
 
 Write this as:
 
-\[
-A\mathbf{x}=\mathbf{b}.
-\]
+
+Ax = b.
 
 ```matlab
 A = [3  2;
